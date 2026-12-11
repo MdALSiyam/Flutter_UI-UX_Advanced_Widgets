@@ -1,0 +1,98 @@
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        useMaterial3: true,
+      ),
+      home: const TabBarExample(),
+    );
+  }
+}
+
+class TabBarExample extends StatelessWidget {
+  const TabBarExample({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 3,
+
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('TabBar Example'),
+          backgroundColor: Colors.teal,
+
+          // Top navigation tabs
+          bottom: const TabBar(
+            indicatorColor: Colors.white,
+            labelColor: Colors.white,
+            unselectedLabelColor: Colors.white70,
+
+            tabs: [
+              Tab(
+                icon: Icon(Icons.home),
+                text: 'Home',
+              ),
+              Tab(
+                icon: Icon(Icons.person),
+                text: 'Profile',
+              ),
+              Tab(
+                icon: Icon(Icons.settings),
+                text: 'Settings',
+              ),
+            ],
+          ),
+        ),
+
+        // Content for each tab
+        body: const TabBarView(
+          children: [
+
+            Center(
+              child: Text(
+                'Welcome to Home',
+                style: TextStyle(fontSize: 25),
+              ),
+            ),
+
+            Center(
+              child: Text(
+                'This is Profile Page',
+                style: TextStyle(fontSize: 25),
+              ),
+            ),
+
+            Center(
+              child: Text(
+                'Application Settings',
+                style: TextStyle(fontSize: 25),
+              ),
+            ),
+
+          ],
+        ),
+      ),
+    );
+  }
+}
+--------------------------------------------------
+- DefaultTabController: Manages which tab is currently selected.
+- length: 3: There are three tabs.
+- TabBar: Displays the navigation tabs.
+- Tab: Defines an individual tab.
+- TabBarView: Displays the content associated with each tab.
+Important: The number of tabs in TabBar and the number of children in TabBarView must match the controller's length.
+

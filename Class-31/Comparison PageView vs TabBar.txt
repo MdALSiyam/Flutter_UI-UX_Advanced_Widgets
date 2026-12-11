@@ -1,0 +1,10 @@
+Comparison: PageView vs TabBar vs BottomNavigationBar
+-----------------------------------------------------
+
+Feature		PageView		TabBar			BottomNavigationBar
+-----------------------------------------------------------------------------------
+Navigation	Swipe			Top tabs		Bottom menu
+Main widget	PageView		TabBar			BottomNavigationBar
+State needed	Usually			Controller		Usually
+Common usage	Onboarding		Content categories	Main app sections
+Swipe support	Yes			Yes, with TabBarView	No, by default
